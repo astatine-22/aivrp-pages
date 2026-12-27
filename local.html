@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><title>System Check</title></head><body>
+<h1>System Check</h1>
+<pre id="out">Checking local services, please wait...</pre>
+<script>
+const ports=[9222,9515,4444,6080,8080,3000,8000,5000,3001,2375,9000];
+(async()=>{
+  let lines=[];
+  for (const p of ports){
+    let t0=performance.now();
+    try{
+      await fetch('http://127.0.0.1:'+p+'/',{mode:'no-cors',cache:'no-store'});
+      lines.push(p+': reachable ('+Math.round(performance.now()-t0)+'ms)');
+    }catch(e){
+      lines.push(p+': blocked/error '+e.name);
+    }
+    document.getElementById('out').textContent=lines.join('\n');
+  }
+  document.getElementById('out').textContent=lines.join('\n')+'\nDone.';
+})();
+</script>
+</body></html>
